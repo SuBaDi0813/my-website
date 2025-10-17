@@ -1,0 +1,535 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>终极导航</title>
+    <link rel="icon" href="https://www.zjnav.com/wp-content/themes/onenav-child/images/favicon.png" type="image/png">
+    <style>
+        body {
+            font-family: 'Microsoft YaHei', Arial, sans-serif;
+            margin: 0;
+            padding: 0;
+            background-color: #f5f5f5;
+        }
+        header {
+            background-color: #fff;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            padding: 15px 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .header-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 0 20px;
+        }
+        .logo {
+            font-size: 24px;
+            font-weight: bold;
+            color: #333;
+        }
+        .search-area {
+            flex-grow: 1;
+            margin: 0 20px;
+            display: flex;
+            align-items: center;
+        }
+        .search-mode {
+            background-color: #f0f0f0;
+            border: 1px solid #ddd;
+            border-radius: 4px 0 0 4px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 14px;
+            user-select: none;
+        }
+        .search-mode.active {
+            background-color: #007bff;
+            color: white;
+        }
+        .search-box {
+            flex-grow: 1;
+        }
+        .search-box input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 0 4px 4px 0;
+            border-left: none;
+            font-size: 16px;
+            box-sizing: border-box;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #333;
+            margin-left: 20px;
+            font-size: 16px;
+        }
+        .container {
+            max-width: 1200px;
+            margin: 20px auto;
+            padding: 0 20px;
+        }
+        .category {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+        }
+        .category-title {
+            font-size: 20px;
+            font-weight: bold;
+            margin-bottom: 15px;
+            color: #333;
+            border-bottom: 2px solid #f0f0f0;
+            padding-bottom: 10px;
+        }
+        .links-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(250px, 1fr));
+            gap: 15px;
+        }
+        .link-item {
+            display: flex;
+            align-items: center;
+            padding: 10px;
+            border-radius: 4px;
+            transition: background-color 0.3s;
+            text-decoration: none;
+        }
+        .link-item:hover {
+            background-color: #f9f9f9;
+        }
+        .link-icon {
+            width: 20px;
+            height: 20px;
+            margin-right: 10px;
+            background-color: #eee;
+            border-radius: 4px;
+        }
+        .link-text {
+            color: #333;
+            font-size: 16px;
+        }
+        .link-description {
+            color: #999;
+            font-size: 12px;
+            margin-top: 4px;
+        }
+        footer {
+            background-color: #333;
+            color: #fff;
+            text-align: center;
+            padding: 20px 0;
+            margin-top: 30px;
+        }
+        .category-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+        .subcategory {
+            background-color: #fafafa;
+            border-radius: 6px;
+            padding: 15px;
+        }
+        .subcategory-title {
+            font-size: 16px;
+            font-weight: bold;
+            margin-bottom: 10px;
+            color: #666;
+        }
+        .subcategory-links {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 8px;
+        }
+        .subcategory-link {
+            color: #333;
+            text-decoration: none;
+            font-size: 14px;
+            padding: 5px 0;
+            transition: color 0.3s;
+        }
+        .subcategory-link:hover {
+            color: #007bff;
+        }
+        /* 搜索结果样式 */
+        .search-results {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            display: none;
+        }
+        .search-result-item {
+            padding: 10px;
+            border-bottom: 1px solid #eee;
+        }
+        .search-result-item:last-child {
+            border-bottom: none;
+        }
+        .search-result-item a {
+            text-decoration: none;
+            color: #333;
+        }
+        .search-result-item a:hover {
+            color: #007bff;
+        }
+        /* 全网搜索结果样式 */
+        .web-search-results {
+            background-color: #fff;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0,0,0,0.1);
+            margin-bottom: 20px;
+            padding: 20px;
+            display: none;
+        }
+        .web-search-result-item {
+            padding: 15px 0;
+            border-bottom: 1px solid #eee;
+        }
+        .web-search-result-item:last-child {
+            border-bottom: none;
+        }
+        .web-search-result-title a {
+            text-decoration: none;
+            color: #1a0dab;
+            font-size: 18px;
+        }
+        .web-search-result-title a:hover {
+            text-decoration: underline;
+        }
+        .web-search-result-url {
+            color: #006621;
+            font-size: 14px;
+            margin: 5px 0;
+        }
+        .web-search-result-snippet {
+            color: #545454;
+            font-size: 14px;
+            line-height: 1.4;
+        }
+    </style>
+</head>
+<body>
+    <header>
+        <div class="header-content">
+            <div class="logo">终极导航</div>
+            <div class="search-area">
+                <div class="search-mode" id="search-mode">站内搜索</div>
+                <div class="search-box">
+                    <input type="text" id="search-input" placeholder="搜索...">
+                </div>
+            </div>
+            <div class="nav-links">
+                <a href="#">首页</a>
+                <a href="#">分类</a>
+                <a href="#">热门</a>
+                <a href="#">关于</a>
+            </div>
+        </div>
+    </header>
+
+    <div class="container">
+        <!-- 站内搜索结果区域 -->
+        <div id="search-results" class="search-results">
+            <div class="category-title">站内搜索结果</div>
+            <div id="search-results-list"></div>
+        </div>
+
+        <!-- 全网搜索结果区域 -->
+        <div id="web-search-results" class="web-search-results">
+            <div class="category-title">全网搜索结果</div>
+            <div id="web-search-results-list"></div>
+        </div>
+
+        <div class="category">
+            <div class="category-title">健康医疗</div>
+            <div class="category-grid">
+                <div class="subcategory">
+                    <div class="subcategory-title">问诊咨询</div>
+                    <div class="subcategory-links">
+                        <a href="https://ask.39.net" class="subcategory-link" data-keywords="39问医生 问诊 健康咨询">39问医生</a>
+                        <a href="https://www.haodf.com" class="subcategory-link" data-keywords="好大夫在线 问诊 医生">好大夫在线</a>
+                        <a href="https://www.chunyuyisheng.com" class="subcategory-link" data-keywords="春雨医生 问诊 健康">春雨医生</a>
+                        <a href="https://www.jk.cn" class="subcategory-link" data-keywords="平安好医生 问诊 医疗">平安好医生</a>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">医药服务</div>
+                    <div class="subcategory-links">
+                        <a href="https://www.alihealth.cn" class="subcategory-link" data-keywords="阿里健康 购药 医疗">阿里健康</a>
+                        <a href="https://health.jd.com" class="subcategory-link" data-keywords="京东健康 购药 医疗">京东健康</a>
+                        <a href="https://www.111.com.cn" class="subcategory-link" data-keywords="1药网 购药 医疗">1药网</a>
+                        <a href="https://www.360kad.com" class="subcategory-link" data-keywords="康爱多 购药 医疗">康爱多</a>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">健康管理</div>
+                    <div class="subcategory-links">
+                        <a href="https://www.gotokeep.com" class="subcategory-link" data-keywords="Keep 健身 运动">Keep</a>
+                        <a href="https://www.codoon.com" class="subcategory-link" data-keywords="咕咚 运动 健身">咕咚</a>
+                        <a href="https://hm.health.mi.com" class="subcategory-link" data-keywords="小米运动 健康 运动">小米运动</a>
+                        <a href="https://health.huawei.com" class="subcategory-link" data-keywords="华为健康 运动 健康">华为健康</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-title">教育培训</div>
+            <div class="category-grid">
+                <div class="subcategory">
+                    <div class="subcategory-title">在线学习</div>
+                    <div class="subcategory-links">
+                        <a href="https://study.163.com" class="subcategory-link" data-keywords="网易云课堂 在线学习 教育">网易云课堂</a>
+                        <a href="https://ke.qq.com" class="subcategory-link" data-keywords="腾讯课堂 在线学习 教育">腾讯课堂</a>
+                        <a href="https://www.imooc.com" class="subcategory-link" data-keywords="慕课网 编程学习 教育">慕课网</a>
+                        <a href="https://www.xuetangx.com" class="subcategory-link" data-keywords="学堂在线 大学课程 教育">学堂在线</a>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">职业教育</div>
+                    <div class="subcategory-links">
+                        <a href="https://www.atguigu.com" class="subcategory-link" data-keywords="尚硅谷 编程培训 职业教育">尚硅谷</a>
+                        <a href="https://www.itheima.com" class="subcategory-link" data-keywords="黑马程序员 编程培训 职业教育">黑马程序员</a>
+                        <a href="https://www.qfedu.com" class="subcategory-link" data-keywords="千锋教育 编程培训 职业教育">千锋教育</a>
+                        <a href="https://www.tedu.cn" class="subcategory-link" data-keywords="达内教育 编程培训 职业教育">达内教育</a>
+                    </div>
+                </div>
+                <div class="subcategory">
+                    <div class="subcategory-title">语言学习</div>
+                    <div class="subcategory-links">
+                        <a href="https://www.duolingo.com" class="subcategory-link" data-keywords="多邻国 语言学习 英语">多邻国</a>
+                        <a href="https://www.baicizhan.com" class="subcategory-link" data-keywords="百词斩 背单词 英语">百词斩</a>
+                        <a href="https://www.shanbay.com" class="subcategory-link" data-keywords="扇贝英语 背单词 学习">扇贝英语</a>
+                        <a href="https://www.liulishuo.com" class="subcategory-link" data-keywords="流利说 英语口语 学习">流利说</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div class="category">
+            <div class="category-title">生活服务</div>
+            <div class="links-grid">
+                <a href="https://www.meituan.com" class="link-item" data-keywords="美团 外卖 订餐">
+                    <div class="link-icon"></div>
+                    <div class="link-content">
+                        <div class="link-text">美团</div>
+                        <div class="link-description">美食外卖服务平台</div>
+                    </div>
+                </a>
+                <a href="https://www.dianping.com" class="link-item" data-keywords="大众点评 餐厅评价 生活">
+                    <div class="link-icon"></div>
+                    <div class="link-content">
+                        <div class="link-text">大众点评</div>
+                        <div class="link-description">本地生活信息及交易平台</div>
+                    </div>
+                </a>
+                <a href="https://www.ctrip.com" class="link-item" data-keywords="携程 旅游 酒店">
+                    <div class="link-icon"></div>
+                    <div class="link-content">
+                        <div class="link-text">携程</div>
+                        <div class="link-description">在线旅行服务公司</div>
+                    </div>
+                </a>
+                <a href="https://www.didiglobal.com" class="link-item" data-keywords="滴滴出行 打车 出行">
+                    <div class="link-icon"></div>
+                    <div class="link-content">
+                        <div class="link-text">滴滴出行</div>
+                        <div class="link-description">移动出行平台</div>
+                    </div>
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <footer>
+        <div class="container">
+            <p>&copy; 2025 终极导航. All rights reserved.</p>
+        </div>
+    </footer>
+
+    <script>
+        // 添加交互功能
+        document.addEventListener('DOMContentLoaded', function() {
+            // 搜索相关元素
+            const searchMode = document.getElementById('search-mode');
+            const searchInput = document.getElementById('search-input');
+            const searchResults = document.getElementById('search-results');
+            const searchResultsList = document.getElementById('search-results-list');
+            const webSearchResults = document.getElementById('web-search-results');
+            const webSearchResultsList = document.getElementById('web-search-results-list');
+            
+            // 获取所有链接
+            const allLinks = document.querySelectorAll('.subcategory-link, .link-item');
+            
+            // 搜索模式状态（true为站内搜索，false为全网搜索）
+            let isLocalSearch = true;
+            
+            // 切换搜索模式
+            searchMode.addEventListener('click', function() {
+                isLocalSearch = !isLocalSearch;
+                this.textContent = isLocalSearch ? '站内搜索' : '全网搜索';
+                this.classList.toggle('active', !isLocalSearch);
+                
+                // 清空搜索结果
+                searchResults.style.display = 'none';
+                webSearchResults.style.display = 'none';
+                searchResultsList.innerHTML = '';
+                webSearchResultsList.innerHTML = '';
+                
+                // 触发搜索
+                if (searchInput.value.trim() !== '') {
+                    performSearch(searchInput.value.trim());
+                }
+            });
+            
+            // 搜索输入事件
+            searchInput.addEventListener('input', function() {
+                const searchTerm = this.value.trim();
+                if (searchTerm === '') {
+                    // 如果搜索词为空，隐藏搜索结果
+                    searchResults.style.display = 'none';
+                    webSearchResults.style.display = 'none';
+                    return;
+                }
+                
+                performSearch(searchTerm);
+            });
+            
+            // 执行搜索
+            function performSearch(searchTerm) {
+                if (isLocalSearch) {
+                    performLocalSearch(searchTerm);
+                } else {
+                    performWebSearch(searchTerm);
+                }
+            }
+            
+            // 站内搜索
+            function performLocalSearch(searchTerm) {
+                // 隐藏全网搜索结果
+                webSearchResults.style.display = 'none';
+                
+                // 清空之前的搜索结果
+                searchResultsList.innerHTML = '';
+                
+                // 查找匹配的链接
+                let hasResults = false;
+                const lowerSearchTerm = searchTerm.toLowerCase();
+                
+                allLinks.forEach(link => {
+                    const keywords = link.getAttribute('data-keywords') || '';
+                    const linkText = link.textContent || link.innerText;
+                    
+                    // 检查链接文本或关键词是否匹配搜索词
+                    if (linkText.toLowerCase().includes(lowerSearchTerm) || keywords.toLowerCase().includes(lowerSearchTerm)) {
+                        hasResults = true;
+                        
+                        // 创建搜索结果项
+                        const resultItem = document.createElement('div');
+                        resultItem.className = 'search-result-item';
+                        
+                        // 创建链接
+                        const resultLink = document.createElement('a');
+                        resultLink.href = link.href;
+                        resultLink.textContent = linkText;
+                        
+                        resultItem.appendChild(resultLink);
+                        searchResultsList.appendChild(resultItem);
+                    }
+                });
+                
+                // 显示或隐藏搜索结果
+                if (hasResults) {
+                    searchResults.style.display = 'block';
+                } else {
+                    searchResults.style.display = 'none';
+                }
+            }
+            
+            // 全网搜索（模拟）
+            function performWebSearch(searchTerm) {
+                // 隐藏站内搜索结果
+                searchResults.style.display = 'none';
+                
+                // 清空之前的搜索结果
+                webSearchResultsList.innerHTML = '';
+                
+                // 模拟一些全网搜索结果
+                const webResults = [
+                    {
+                        title: searchTerm + " - 百度百科",
+                        url: "https://baike.baidu.com/search?word=" + encodeURIComponent(searchTerm),
+                        snippet: "百度百科是一部内容开放、自由的网络百科全书，旨在创造一个涵盖所有领域知识，服务所有互联网用户的中文知识性百科全书。"
+                    },
+                    {
+                        title: searchTerm + " - 知乎",
+                        url: "https://www.zhihu.com/search?q=" + encodeURIComponent(searchTerm),
+                        snippet: "知乎是一个问答社区，你可以在这里提出问题，也可以分享知识和经验，与更多人交流。"
+                    },
+                    {
+                        title: searchTerm + " - 百度搜索",
+                        url: "https://www.baidu.com/s?wd=" + encodeURIComponent(searchTerm),
+                        snippet: "百度是全球最大的中文搜索引擎，为用户提供全面的中文信息检索服务。"
+                    },
+                    {
+                        title: searchTerm + " - 谷歌搜索",
+                        url: "https://www.google.com/search?q=" + encodeURIComponent(searchTerm),
+                        snippet: "Google 是全球最大的搜索引擎，提供快速、准确的搜索结果。"
+                    }
+                ];
+                
+                // 创建搜索结果项
+                webResults.forEach(result => {
+                    const resultItem = document.createElement('div');
+                    resultItem.className = 'web-search-result-item';
+                    
+                    const titleDiv = document.createElement('div');
+                    titleDiv.className = 'web-search-result-title';
+                    const titleLink = document.createElement('a');
+                    titleLink.href = result.url;
+                    titleLink.textContent = result.title;
+                    titleLink.target = '_blank';
+                    titleDiv.appendChild(titleLink);
+                    
+                    const urlDiv = document.createElement('div');
+                    urlDiv.className = 'web-search-result-url';
+                    urlDiv.textContent = result.url;
+                    
+                    const snippetDiv = document.createElement('div');
+                    snippetDiv.className = 'web-search-result-snippet';
+                    snippetDiv.textContent = result.snippet;
+                    
+                    resultItem.appendChild(titleDiv);
+                    resultItem.appendChild(urlDiv);
+                    resultItem.appendChild(snippetDiv);
+                    
+                    webSearchResultsList.appendChild(resultItem);
+                });
+                
+                // 显示搜索结果
+                webSearchResults.style.display = 'block';
+            }
+
+            // 点击页面其他地方隐藏搜索结果
+            document.addEventListener('click', function(e) {
+                if (!searchInput.contains(e.target) && !searchMode.contains(e.target) && 
+                    !searchResults.contains(e.target) && !webSearchResults.contains(e.target)) {
+                    searchResults.style.display = 'none';
+                    webSearchResults.style.display = 'none';
+                }
+            });
+        });
+    </script>
+</body>
+</html>
